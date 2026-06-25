@@ -70,11 +70,13 @@ class Order(models.Model):
     customer_address= models.CharField(max_length=255, blank=True)
     product_name= models.CharField(max_length=150)
     quantity= models.PositiveIntegerField(default=1)
-
+    # PositiveIntegerField chỉ chấp nhận giá trị ko âm 
     total_amount= models.DecimalField(
-        max_digits=12,
-        decimal_places=2
+        max_digits=12, # tổng số chữ số tối đa gồm cả phân nguyên và phần thập phân
+        decimal_places=2 # số chữ số sau số phẩy
     )
+    # DecimalField đây là trường số thập phân cố định 
+    
     note= models.TextField(blank=True)
 
     status= models.CharField(

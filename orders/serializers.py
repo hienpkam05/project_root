@@ -39,13 +39,13 @@ class OrderSerializer(serializers.ModelSerializer):
                 "status","created_at","updated_at",]
         read_only_fields=["id","owner","department","status","created_at","updated_at"]
         
-    def validate_quality(value):
+    def validate_quality(self,value):
         if value <0 :
             raise serializers.ValidationError(
                 "Số lượng phải >0."
             )
         return value
-    def validate_total_amount(value):
+    def validate_total_amount(self,value):
         if value <0 :
             raise serializers.ValidationError(
                 "Tổng tiền phải >0."
