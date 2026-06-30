@@ -13,22 +13,22 @@ def is_admin(user):
         return True
     
     profile =get_user_profile(user)
-    return profile and profile.role == UserProfile.ROLL_ADMIN
+    return profile and profile.role == UserProfile.ROLE_ADMIN
 
 #Trả về True nếu role của user là sale_staff
 def is_sale_staff(user):
     profile= get_user_profile(user)
-    return profile and profile.role == UserProfile.ROLL_SALE_STAFF
+    return profile and profile.role == UserProfile.ROLE_SALE_STAFF
 
 # Trả về True nếu role của user là sale_manager
 def is_sale_manager(user):
     profile = get_user_profile(user)
-    return profile and profile.role == UserProfile.ROLL_SALE_MANAGER
+    return profile and profile.role == UserProfile.ROLE_SALE_MANAGER
 
 # Trả về True nếu role của user là accountant
 def is_accountant(user):
     profile= get_user_profile(user)
-    return profile and profile.role == UserProfile.ROLL_ACCOUNTANT
+    return profile and profile.role == UserProfile.ROLE_ACCOUNTANT
 
 # Đây là class permission của DRF
 class CanAccessOrder(BasePermission):

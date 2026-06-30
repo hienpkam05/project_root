@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from rest_framework.views import APIView
 from rest_framework import viewsets, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.decorators import action
@@ -8,6 +9,20 @@ from .models import Department,UserProfile, Order
 from .serializers import DepartmentSerializer, UserProfileSerializer, OrderSerializer
 from .permissions import CanAccessOrder,get_user_profile, is_admin, is_accountant, is_sale_manager, is_sale_staff
 
+class MeView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        user = request.user
+        profile = getattr(user, "profile", None)
+
+        return Response({
+            "id": user.id,
+            "username": user.username,
+            "email": user.email,
+            "role": profile.role if profile else None,
+            "department_name": profile.department.name if profile and profile.department else None,
+        })
 class DepartmentViewSet(viewsets.ModelViewSet):
     queryset= Department.objects.all()
     serializer_class= DepartmentSerializer

@@ -7,15 +7,15 @@ class Department(models.Model):
     def __str__(self):
         return self.name
 class UserProfile(models.Model):
-    ROLL_SALE_STAFF = "sale_staff"
-    ROLL_SALE_MANAGER="sale_manager"
-    ROLL_ACCOUNTANT="accountant"
-    ROLL_ADMIN="admin"
-    ROLL_CHOICES=[
-        (ROLL_SALE_STAFF, "Nhân viên kinh doanh"),
-        (ROLL_SALE_MANAGER,"Trưởng phòng kinh doanh"),
-        (ROLL_ACCOUNTANT,"Kế toán"),
-        (ROLL_ADMIN,"Admin"),
+    ROLE_SALE_STAFF = "sale_staff"
+    ROLE_SALE_MANAGER="sale_manager"
+    ROLE_ACCOUNTANT="accountant"
+    ROLE_ADMIN="admin"
+    ROLE_CHOICES=[
+        (ROLE_SALE_STAFF, "Nhân viên kinh doanh"),
+        (ROLE_SALE_MANAGER,"Trưởng phòng kinh doanh"),
+        (ROLE_ACCOUNTANT,"Kế toán"),
+        (ROLE_ADMIN,"Admin"),
     ]
     user= models.OneToOneField(
         User,
@@ -31,8 +31,8 @@ class UserProfile(models.Model):
     )
     role= models.CharField(
         max_length=50,
-        choices=ROLL_CHOICES,
-        default=ROLL_SALE_STAFF
+        choices=ROLE_CHOICES,
+        default=ROLE_SALE_STAFF
     )
     def __str__(self):
         return f"{self.user.username} - {self.role}"
